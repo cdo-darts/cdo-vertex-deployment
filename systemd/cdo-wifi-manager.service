@@ -1,0 +1,15 @@
+[Unit]
+Description=CDO Vertex WiFi Manager
+After=network.target NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /opt/cdo/wifi-manager/current/start.sh
+WorkingDirectory=/opt/cdo/wifi-manager/current
+Restart=on-failure
+RestartSec=10
+User=root
+
+[Install]
+WantedBy=multi-user.target

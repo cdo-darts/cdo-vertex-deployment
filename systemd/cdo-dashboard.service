@@ -1,0 +1,16 @@
+[Unit]
+Description=CDO Vertex Dashboard
+After=network-online.target cdo-wifi-manager.service
+Wants=network-online.target
+ConditionPathExists=/opt/cdo/dashboard/VERSION
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /opt/cdo/dashboard/current/start.sh
+WorkingDirectory=/opt/cdo/dashboard/current
+Restart=on-failure
+RestartSec=10
+User=root
+
+[Install]
+WantedBy=multi-user.target
